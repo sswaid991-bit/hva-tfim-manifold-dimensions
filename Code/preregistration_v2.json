@@ -1,0 +1,230 @@
+{
+  "created": "2026-10-21T04:53:32",
+  "version": 2,
+  "hypothesis": "For the HVA on the transverse-field Ising chain at g=0.5 (energy objective), the exact ground state is reachable if and only if BOTH (i) P >= N/2 and (ii) n_theta >= d, where d = N^2/2 for open-chain ansatze that respect the reflection symmetry (tied, edge-aware, reflection-untied, untied) and d = N for the periodic tied ansatz.",
+  "success_definition": "'exact' means: the minimum over all random starts of 1-F is < 1e-6 after the convergence loop of run_scaling.py (48 random starts, default_rng(seed_offset+i), seed_offset 200000 periodic / 300000 open). 'not_exact' means the minimum is >= 1e-6.",
+  "origin_and_data_already_seen": "The hypothesis was formed AFTER seeing: the N=10 and N=8 state-vector results in the archive, the N=8 quick-tier Gaussian runs (tied-open P=16, edge P=8, refl P=4 exact; tied-open P=8, edge P=4, refl P=3 not exact), and Gaussian pilot runs at N=12,16,20 for periodic tied and reflection-untied. The predictions below are for configurations NOT yet run in converged mode; they are not post-hoc fits of those runs.",
+  "falsification_rule": "Any single prediction below that fails falsifies the stated hypothesis as written. Results will be reported as obtained; the formula will not be adjusted to fit.",
+  "predictions": [
+    {
+      "id": "tied_open_N10_P24",
+      "kind": "tied",
+      "boundary": "open",
+      "N": 10,
+      "g": 0.5,
+      "P": 24,
+      "expect": "not_exact",
+      "reason": "n=2P >= N^2/2=50"
+    },
+    {
+      "id": "tied_open_N10_P25",
+      "kind": "tied",
+      "boundary": "open",
+      "N": 10,
+      "g": 0.5,
+      "P": 25,
+      "expect": "exact",
+      "reason": "n=2P >= N^2/2=50"
+    },
+    {
+      "id": "tied_open_N12_P35",
+      "kind": "tied",
+      "boundary": "open",
+      "N": 12,
+      "g": 0.5,
+      "P": 35,
+      "expect": "not_exact",
+      "reason": "n=2P >= N^2/2=72"
+    },
+    {
+      "id": "tied_open_N12_P36",
+      "kind": "tied",
+      "boundary": "open",
+      "N": 12,
+      "g": 0.5,
+      "P": 36,
+      "expect": "exact",
+      "reason": "n=2P >= N^2/2=72"
+    },
+    {
+      "id": "tied_open_N14_P48",
+      "kind": "tied",
+      "boundary": "open",
+      "N": 14,
+      "g": 0.5,
+      "P": 48,
+      "expect": "not_exact",
+      "reason": "n=2P >= N^2/2=98"
+    },
+    {
+      "id": "tied_open_N14_P49",
+      "kind": "tied",
+      "boundary": "open",
+      "N": 14,
+      "g": 0.5,
+      "P": 49,
+      "expect": "exact",
+      "reason": "n=2P >= N^2/2=98"
+    },
+    {
+      "id": "edge_open_N10_P12",
+      "kind": "edge",
+      "boundary": "open",
+      "N": 10,
+      "g": 0.5,
+      "P": 12,
+      "expect": "not_exact",
+      "reason": "n=4P >= 50"
+    },
+    {
+      "id": "edge_open_N10_P13",
+      "kind": "edge",
+      "boundary": "open",
+      "N": 10,
+      "g": 0.5,
+      "P": 13,
+      "expect": "exact",
+      "reason": "n=4P >= 50"
+    },
+    {
+      "id": "edge_open_N12_P17",
+      "kind": "edge",
+      "boundary": "open",
+      "N": 12,
+      "g": 0.5,
+      "P": 17,
+      "expect": "not_exact",
+      "reason": "n=4P >= 72"
+    },
+    {
+      "id": "edge_open_N12_P18",
+      "kind": "edge",
+      "boundary": "open",
+      "N": 12,
+      "g": 0.5,
+      "P": 18,
+      "expect": "exact",
+      "reason": "n=4P >= 72"
+    },
+    {
+      "id": "edge_open_N14_P24",
+      "kind": "edge",
+      "boundary": "open",
+      "N": 14,
+      "g": 0.5,
+      "P": 24,
+      "expect": "not_exact",
+      "reason": "n=4P >= 98"
+    },
+    {
+      "id": "edge_open_N14_P25",
+      "kind": "edge",
+      "boundary": "open",
+      "N": 14,
+      "g": 0.5,
+      "P": 25,
+      "expect": "exact",
+      "reason": "n=4P >= 98"
+    },
+    {
+      "id": "refl_open_N12_P5",
+      "kind": "refl",
+      "boundary": "open",
+      "N": 12,
+      "g": 0.5,
+      "P": 5,
+      "expect": "not_exact",
+      "reason": "P >= N/2 (n=NP = N^2/2 at P=N/2)"
+    },
+    {
+      "id": "refl_open_N12_P6",
+      "kind": "refl",
+      "boundary": "open",
+      "N": 12,
+      "g": 0.5,
+      "P": 6,
+      "expect": "exact",
+      "reason": "P >= N/2 (n=NP = N^2/2 at P=N/2)"
+    },
+    {
+      "id": "refl_open_N14_P6",
+      "kind": "refl",
+      "boundary": "open",
+      "N": 14,
+      "g": 0.5,
+      "P": 6,
+      "expect": "not_exact",
+      "reason": "P >= N/2"
+    },
+    {
+      "id": "refl_open_N14_P7",
+      "kind": "refl",
+      "boundary": "open",
+      "N": 14,
+      "g": 0.5,
+      "P": 7,
+      "expect": "exact",
+      "reason": "P >= N/2"
+    },
+    {
+      "id": "refl_open_N16_P7",
+      "kind": "refl",
+      "boundary": "open",
+      "N": 16,
+      "g": 0.5,
+      "P": 7,
+      "expect": "not_exact",
+      "reason": "P >= N/2"
+    },
+    {
+      "id": "refl_open_N16_P8",
+      "kind": "refl",
+      "boundary": "open",
+      "N": 16,
+      "g": 0.5,
+      "P": 8,
+      "expect": "exact",
+      "reason": "P >= N/2"
+    },
+    {
+      "id": "untied_open_N12_P5",
+      "kind": "untied",
+      "boundary": "open",
+      "N": 12,
+      "g": 0.5,
+      "P": 5,
+      "expect": "not_exact",
+      "reason": "P >= N/2 even though n=23P > N^2/2 already at P=5 (n=115): depth bound"
+    },
+    {
+      "id": "untied_open_N12_P6",
+      "kind": "untied",
+      "boundary": "open",
+      "N": 12,
+      "g": 0.5,
+      "P": 6,
+      "expect": "exact",
+      "reason": "P >= N/2 even though n=23P > N^2/2 already at P=5 (n=115): depth bound"
+    },
+    {
+      "id": "tied_periodic_N24_P11",
+      "kind": "tied",
+      "boundary": "periodic",
+      "N": 24,
+      "g": 0.5,
+      "P": 11,
+      "expect": "not_exact",
+      "reason": "P >= N/2 (2P >= N)"
+    },
+    {
+      "id": "tied_periodic_N24_P12",
+      "kind": "tied",
+      "boundary": "periodic",
+      "N": 24,
+      "g": 0.5,
+      "P": 12,
+      "expect": "exact",
+      "reason": "P >= N/2 (2P >= N)"
+    }
+  ]
+}
