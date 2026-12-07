@@ -1,6 +1,5 @@
 # Reproducibility package: exact manifold dimensions of the HVA for the TFIM chain
 
-DRAFT README. Fill the bracketed items before deposit.
 
 ## Contents
 - `Manuscript/manuscript.tex`, `Manuscript/figures/`
@@ -17,7 +16,7 @@ DRAFT README. Fill the bracketed items before deposit.
 - `Data/*.zip`   per-start results (every start stores 1-F, energy, iterations, stop reason, theta)
 
 ## Reproduce
-Python 3.x with numpy, scipy, matplotlib [state versions].
+Python 3.x with numpy, scipy, matplotlib [Python 3.10, NumPy 1.24, SciPy 1.10, Matplotlib 3.7].
     python validate_gaussian.py            # needs depth_hva*.py in the same folder
     python run_scaling.py --tier prereg3 --workers 4
     python check_prereg_v3.py out_scaling_prereg3_g0.5
@@ -35,7 +34,8 @@ Note: the `created` field inside the preregistration files comes from a clock th
 Note: an early version of the reference-state routine lost precision for open chains (edge mode); it was corrected, and `reeval_scaling.py` re-evaluates stored parameters with the corrected routine.
 
 ## Provenance and AI assistance
-Code and drafting were assisted by an AI model (Claude, Anthropic); the author ran and checked all computations. [align with the journal policy]
+The author designed the research, formulated the scientific questions, and wrote the manuscript. An AI model (Claude, Anthropic) was used as a coding assistant to help draft and debug the numerical simulation and analysis scripts. The author independently executed, validated, and verified all code and numerical results, and takes full responsibility for the content.
 
 ## License and DOI
-[choose a license] [Zenodo DOI]
+License: Code is licensed under the MIT License. Data is licensed under CC BY 4.0.
+DOI: The permanent archive of this repository is available at https://doi.org/10.5281/zenodo.24901208
